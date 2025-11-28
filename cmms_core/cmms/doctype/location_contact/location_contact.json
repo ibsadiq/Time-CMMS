@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-11-27 16:24:54.458420",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "contact",
+  "contact_type",
+  "column_break_uvck",
+  "from_date",
+  "to_date",
+  "column_break_rigl",
+  "is_primary",
+  "can_submit_requests"
+ ],
+ "fields": [
+  {
+   "fieldname": "contact",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Contact",
+   "options": "Contact",
+   "reqd": 1
+  },
+  {
+   "default": "Tenant",
+   "fieldname": "contact_type",
+   "fieldtype": "Select",
+   "label": "Contact Type",
+   "options": "Tenant\nOwner\nManager\nEmergency Contact"
+  },
+  {
+   "fieldname": "column_break_uvck",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Lease/occupancy start date",
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date"
+  },
+  {
+   "description": "Lease/occupancy end date",
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date"
+  },
+  {
+   "fieldname": "column_break_rigl",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "is_primary",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Primary Contact"
+  },
+  {
+   "default": "1",
+   "fieldname": "can_submit_requests",
+   "fieldtype": "Check",
+   "label": "Can Submit Work Requests"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-11-27 17:14:42.116453",
+ "modified_by": "Administrator",
+ "module": "CMMS",
+ "name": "Location Contact",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

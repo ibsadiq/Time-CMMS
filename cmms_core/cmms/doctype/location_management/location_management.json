@@ -1,0 +1,349 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-11-27 14:47:42.980952",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_section",
+  "location_name",
+  "location_code",
+  "column_break_yahu",
+  "location_type",
+  "is_group",
+  "parent_location_management",
+  "erpnext_links_section",
+  "customer",
+  "primary_address",
+  "column_break_ilcx",
+  "property_manager",
+  "cost_center",
+  "department",
+  "location_contacts_section",
+  "location_contacts",
+  "location_details_section",
+  "building_name",
+  "floor_number",
+  "column_break_xzya",
+  "room_number",
+  "area_sqft",
+  "occupancy_capacity",
+  "access_and_security_section",
+  "access_instructions",
+  "access_restrictions",
+  "column_break_qewc",
+  "qr_code_data",
+  "qr_code_image",
+  "operational_status_section",
+  "status",
+  "custom_attributes_section",
+  "location_attributes",
+  "additional_information_section",
+  "notes",
+  "disabled",
+  "lft",
+  "rgt",
+  "old_parent"
+ ],
+ "fields": [
+  {
+   "fieldname": "lft",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Left",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "rgt",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "Right",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "description": "Check if this location contains sub-locations",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "old_parent",
+   "fieldtype": "Link",
+   "label": "Old Parent",
+   "options": "Location Management"
+  },
+  {
+   "fieldname": "parent_location_management",
+   "fieldtype": "Link",
+   "ignore_user_permissions": 1,
+   "label": "Parent Location Management",
+   "options": "Location Management"
+  },
+  {
+   "fieldname": "basic_information_section",
+   "fieldtype": "Section Break",
+   "label": "Basic Information"
+  },
+  {
+   "bold": 1,
+   "description": "Name of the location (e.g., \"Building A\", \"Floor 3\", \"Room 305\")",
+   "fieldname": "location_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Location Name",
+   "reqd": 1
+  },
+  {
+   "description": "Auto-generated unique code for this location",
+   "fieldname": "location_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Location Code",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_yahu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Type of location - determines available fields",
+   "fieldname": "location_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Location Type",
+   "options": "Property\nBuilding\nFloor\nRoom\nCommon Area\nOutdoor Area\nOther",
+   "reqd": 1
+  },
+  {
+   "fieldname": "erpnext_links_section",
+   "fieldtype": "Section Break",
+   "label": "ERPNext Links"
+  },
+  {
+   "description": "Property owner or main customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer"
+  },
+  {
+   "description": "Physical address (required for Property level)",
+   "fieldname": "primary_address",
+   "fieldtype": "Link",
+   "label": "Primary Address",
+   "mandatory_depends_on": "eval:doc.location_type==\"Property\"",
+   "options": "Address"
+  },
+  {
+   "default": "0",
+   "description": "Check if this location contains sub-locations",
+   "fieldname": "is_group",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Is Group"
+  },
+  {
+   "fieldname": "column_break_ilcx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "User responsible for this location",
+   "fieldname": "property_manager",
+   "fieldtype": "Link",
+   "label": "Property Manager",
+   "options": "User"
+  },
+  {
+   "description": "For billing and accounting purposes",
+   "fieldname": "cost_center",
+   "fieldtype": "Link",
+   "label": "Cost Center",
+   "options": "Cost Center"
+  },
+  {
+   "description": "Responsible department",
+   "fieldname": "department",
+   "fieldtype": "Link",
+   "label": "Department",
+   "options": "Department"
+  },
+  {
+   "description": "Tenants, managers, and emergency contacts for this location",
+   "fieldname": "location_contacts_section",
+   "fieldtype": "Section Break",
+   "label": "Location Contacts"
+  },
+  {
+   "fieldname": "location_contacts",
+   "fieldtype": "Table",
+   "label": "Contacts",
+   "options": "Location Contact"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "location_details_section",
+   "fieldtype": "Section Break",
+   "label": "Location Details"
+  },
+  {
+   "depends_on": "eval:doc.location_type==\"Building\"",
+   "fieldname": "building_name",
+   "fieldtype": "Data",
+   "label": "Building Name",
+   "mandatory_depends_on": "eval:doc.location_type==\"Building\""
+  },
+  {
+   "depends_on": "eval:doc.location_type==\"Floor\"",
+   "fieldname": "floor_number",
+   "fieldtype": "Int",
+   "label": "Floor Number"
+  },
+  {
+   "fieldname": "column_break_xzya",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.location_type==\"Room\"",
+   "fieldname": "room_number",
+   "fieldtype": "Data",
+   "label": "Room/Unit Number",
+   "mandatory_depends_on": "eval:doc.location_type==\"Room\""
+  },
+  {
+   "description": "Total area in square feet",
+   "fieldname": "area_sqft",
+   "fieldtype": "Float",
+   "label": "Area (sq ft)",
+   "precision": "2"
+  },
+  {
+   "description": "Maximum number of occupants",
+   "fieldname": "occupancy_capacity",
+   "fieldtype": "Int",
+   "label": "Occupancy Capacity"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "access_and_security_section",
+   "fieldtype": "Section Break",
+   "label": "Access and Security"
+  },
+  {
+   "description": "Instructions for technicians accessing this location",
+   "fieldname": "access_instructions",
+   "fieldtype": "Small Text",
+   "label": "Access Instruction"
+  },
+  {
+   "default": "Public",
+   "fieldname": "access_restrictions",
+   "fieldtype": "Select",
+   "label": "Access Restrictions",
+   "options": "Public\nRestricted\nHigh Security"
+  },
+  {
+   "fieldname": "column_break_qewc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Data encoded in QR code",
+   "fieldname": "qr_code_data",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "QR Code Data",
+   "read_only": 1
+  },
+  {
+   "description": "Generated QR code for mobile scanning",
+   "fieldname": "qr_code_image",
+   "fieldtype": "Attach Image",
+   "label": "QR Code Image",
+   "read_only": 1
+  },
+  {
+   "fieldname": "operational_status_section",
+   "fieldtype": "Section Break",
+   "label": "Operational Status"
+  },
+  {
+   "bold": 1,
+   "default": "Active",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Active\nInactive\nUnder Maintenance\nUnder Renovation",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "description": "Additional property-specific attributes",
+   "fieldname": "custom_attributes_section",
+   "fieldtype": "Section Break",
+   "label": "Custom Attributes"
+  },
+  {
+   "fieldname": "location_attributes",
+   "fieldtype": "Table",
+   "label": "Attributes",
+   "options": "Location Attribute"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "additional_information_section",
+   "fieldtype": "Section Break",
+   "label": "Additional Information"
+  },
+  {
+   "description": "General notes and special considerations",
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Notes"
+  },
+  {
+   "default": "0",
+   "description": "Disable this location (soft delete)",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_tree": 1,
+ "links": [],
+ "modified": "2025-11-27 17:48:36.306379",
+ "modified_by": "Administrator",
+ "module": "CMMS",
+ "name": "Location Management",
+ "nsm_parent_field": "parent_location_management",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "location_name",
+ "track_changes": 1,
+ "track_views": 1
+}

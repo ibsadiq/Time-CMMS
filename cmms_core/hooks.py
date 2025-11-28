@@ -242,3 +242,15 @@ app_license = "custom"
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
+doc_events = {
+    "Work Order": {
+        "before_insert": "cmms_core.custom_work_order.set_work_order_id"
+    },
+    "Work Request Attachment": {
+        "before_insert": "cmms_core.attachment_hooks.set_auto_fields"
+    },
+    "Work Request": {
+        "before_insert": "cmms_core.work_request_hooks.set_request_fields"
+    }
+}
+
